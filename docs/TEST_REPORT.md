@@ -8,7 +8,7 @@
 | --- | --- |
 | 构建和审查 | 安装锁定依赖，TypeScript checkJs 通过，Node 八项自动测试通过，npm 安装时的安全审计报告 0 项已知漏洞。使用受控项目目录，扫描未发现常见密钥格式、私钥头部、个人主目录字符串或个人联系信息。 |
 | 图鉴与导航 | 未登录访问首页，切换标本，遍历导航，刷新工作台深链接，按「蝶」搜索并筛选动物类，查看、收藏和检索收藏条目。 |
-| 确定性与调整 | 菱形、传统高对比色、种子 2681；锁种两次生成得到相同 SVG。改换条带构图得到不同 SVG，再回到四方连续切换 3×3 校样。替换色块后实时更新，撤销、重做恢复对应图面。 |
+| 确定性与调整 | 菱形、传统高对比色、种子 2681；锁种两次生成得到相同 SVG。改换条带构图得到不同 SVG，再回到四方连续切换 3×3 与 5×5 校样。对 3×3 校样中相隔一个重复周期的两个区域进行逐像素比较，平均通道误差低于程序设定的 4/255 容差。替换色块后实时更新，撤销、重做恢复对应图面。 |
 | 规则导出 | 下载 2048 × 2048 PNG，核验 PNG 标志和尺寸；SVG 含真实路径、无嵌入图像；导出 JSON 后回导，并下载含纹面及设计参数的说明卡。 |
 | 文创完整链路 | 从当前纹样进入帆布包模板，改变缩放后实际图案变化，下载 1024 × 1024 产品 PNG。八种模板另有独立坐标变化测试。 |
 | 作品与历史 | 保存命名方案、刷新作品库、收藏、载入历史；生成四种变体并从缩略图回载。识别支持的关键词，无匹配时显示手动选择提示。 |
@@ -20,7 +20,7 @@
 
 [公网实测记录及各下载文件 SHA-256](verification/public-e2e.json) · [本地实测记录](verification/local-e2e.json) · [公网 VAE 实际输出](verification/vae-seed-731.png) · [对应参数](verification/vae-seed-731.json) · [浏览器测试代码](../tests/browser.mjs)
 
-[首次上线流水线](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48269453001) · [含部署后公开浏览器验收的流水线](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48271268428) · [历次执行记录](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/workflows/pages.yml)
+[最终发布与公网验收 · 53ffd1f](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48274688221) · [首次上线流水线](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48269453001) · [含部署后公开浏览器验收的流水线](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48271268428) · [历次执行记录](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/workflows/pages.yml)
 
 ## 复测与范围
 

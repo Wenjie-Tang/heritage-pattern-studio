@@ -1,5 +1,5 @@
 {
-  "tested": "2026-12-09T09:22:14.396Z",
+  "tested": "2026-12-09T09:51:50.320Z",
   "base": "https://wenjie-tang.github.io/heritage-pattern-studio/",
   "browser": "158.0.8127.108",
   "checks": [
@@ -7,7 +7,7 @@
     "全部导航与工作台深链接刷新",
     "图鉴搜索、分类、详情和收藏",
     "锁定种子重复生成结果一致",
-    "构图变更与四方连续 3×3 平铺",
+    "构图变更与 3×3、5×5 平铺，重复单元像素比较通过",
     "即时自定义配色及撤销重做",
     "2048 PNG、原生矢量 SVG、参数 JSON、设计说明卡",
     "当前纹样套印帆布包、调整缩放并下载 1024 PNG",
@@ -31,13 +31,13 @@
     },
     {
       "file": "pattern.json",
-      "bytes": 1989,
-      "sha256": "cb33c7b3585c7d190ffaf5898ee384414aa08dda35cbe099085e40bb61329094"
+      "bytes": 2091,
+      "sha256": "8b86bfcc8719eb25564125098c6b1e56e21520aef9bc771106604a3f24a0005c"
     },
     {
       "file": "card.html",
-      "bytes": 14311,
-      "sha256": "31d49dfd55c1ca6a8700ab79a171c4a9aa9dd9d4c92b740d428d22cf8ddebc76"
+      "bytes": 14419,
+      "sha256": "b4d683cd7a4c777f51efd2e632f282580e3296dad6efb4e03d5d52199a5e2c54"
     },
     {
       "file": "tote.png",
