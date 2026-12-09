@@ -1,0 +1,17 @@
+{
+  "name": "heritage-pattern-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "dev": "npm run build && node scripts/serve.js dist",
+    "e2e": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "playwright-core": "1.56.1"
+  }
+}

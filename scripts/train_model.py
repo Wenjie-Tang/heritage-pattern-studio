@@ -1,0 +1,202 @@
+"""Train and export the local synthetic-grid VAE. Requires only Python and NumPy."""
+import base64
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+
+# Small batches incur substantial overhead with multithreaded BLAS.
+for name in ("OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ[name] = "1"
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "src" / "ai"
+SEED = 21973
+SIDE = 12
+DIM = SIDE**2
+HIDDEN = 96
+LATENT = 8
+N_TRAIN = 6144
+N_TEST = 512
+EPOCHS = 80
+BATCH = 96
+Y, X = np.indices((SIDE, SIDE))
+
+
+def draw_quadrant(rng):
+    """A quarter of one woven motif. (0, 0) is the centre of the full unit."""
+    family = rng.integers(4)
+    if family == 0:
+        distance = X + Y
+    elif family == 1:
+        distance = np.maximum(X, Y)
+    elif family == 2:
+        distance = np.maximum(X, Y) + np.minimum(X, Y) // 2
+    else:
+        distance = np.minimum(X + 2 * Y, 2 * X + Y)
+    gap = rng.integers(2, 6)
+    offset = rng.integers(gap)
+    radius = rng.integers(7, 18)
+    width = rng.integers(1, min(gap, 4))
+    ring = ((distance + offset) % gap < width) & (distance <= radius)
+    if rng.random() < 0.6:
+        arm = rng.integers(1, 4)
+        reach = rng.integers(4, 11)
+        ring ^= (np.minimum(X, Y) < arm) & (np.maximum(X, Y) < reach)
+    if rng.random() < 0.68:
+        # Small diamond at the outer corner, the counter-motif between repeats.
+        corner = 2 * (SIDE - 1) - X - Y
+        size = rng.integers(2, 9)
+        ring |= (corner <= size) & ((corner + offset) % 3 == 0)
+    if rng.random() < 0.50:
+        # Offset lozenge breaks the diagonal symmetry of some training samples.
+        a, b = rng.integers(2, SIDE, size=2)
+        d = abs(X - a) + abs(Y - b)
+        ring ^= d == rng.integers(1, 4)
+    if rng.random() < 0.32:
+        ring |= (X == rng.integers(8, 12)) & (Y % 2 == 0)
+    return ring
+
+
+def make_dataset(n, rng):
+    unique = {}
+    while len(unique) < n:
+        grid = draw_quadrant(rng)
+        unique.setdefault(np.packbits(grid).tobytes(), grid.flatten())
+    data = np.stack(list(unique.values())).astype("float32")
+    return data[rng.permutation(n)]
+
+
+def sigmoid(x):
+    return 1 / (1 + np.exp(-np.clip(x, -40, 40)))
+
+
+def bce(x, logits):
+    return (np.logaddexp(0, logits) - x * logits).mean()
+
+
+def initialise(rng):
+    def matrix(m, n):
+        return (rng.normal(size=(m, n)) * math.sqrt(2 / (m + n))).astype("float32")
+    def bias(n):
+        return np.zeros(n, dtype="float32")
+    return dict(e=matrix(DIM, HIDDEN), eb=bias(HIDDEN),
+                mu=matrix(HIDDEN, LATENT), mb=bias(LATENT),
+                lv=matrix(HIDDEN, LATENT), lb=bias(LATENT),
+                d=matrix(LATENT, HIDDEN), db=bias(HIDDEN),
+                o=matrix(HIDDEN, DIM), ob=bias(DIM))
+
+
+def decode(p, z):
+    h = np.tanh(z @ p["d"] + p["db"])
+    return h, h @ p["o"] + p["ob"]
+
+
+def forward_encoder(p, x):
+    h = np.tanh((2*x-1) @ p["e"] + p["eb"])
+    return h, h @ p["mu"] + p["mb"], h @ p["lv"] + p["lb"]
+
+
+def gradients(p, x, rng, beta):
+    enc, mu, lv = forward_encoder(p, x)
+    noise = rng.standard_normal(mu.shape).astype("float32")
+    std = np.exp(lv / 2)
+    z = mu + std * noise
+    dec, logits = decode(p, z)
+    delta = (sigmoid(logits) - x) / len(x)
+    g = dict(o=dec.T @ delta, ob=delta.sum(axis=0))
+    dd = (delta @ p["o"].T) * (1 - dec**2)
+    g.update(d=z.T @ dd, db=dd.sum(axis=0))
+    dz = dd @ p["d"].T
+    dmu = dz + beta * mu / len(x)
+    dlv = 0.5 * (dz * std * noise + beta * (std**2 - 1) / len(x))
+    g.update(mu=enc.T @ dmu, mb=dmu.sum(axis=0),
+             lv=enc.T @ dlv, lb=dlv.sum(axis=0))
+    de = (dmu @ p["mu"].T + dlv @ p["lv"].T) * (1 - enc**2)
+    g.update(e=(2*x-1).T @ de, eb=de.sum(axis=0))
+    return g
+
+
+def evaluate(p, x, rng):
+    _, mu, lv = forward_encoder(p, x)
+    sampled = mu + np.exp(0.5 * lv) * rng.standard_normal(mu.shape)
+    _, logits = decode(p, mu)
+    _, posterior_logits = decode(p, sampled)
+    return dict(mean_code_bce=round(float(bce(x, logits)), 5),
+                sampled_code_bce=round(float(bce(x, posterior_logits)), 5),
+                mean_code_cell_match=round(float(((logits > 0) == x).mean()), 5),
+                kl_nats_per_sample=round(float((mu**2 + np.exp(lv) - 1 - lv).sum(1).mean()/2), 4))
+
+
+def export_weights(p):
+    """Per-tensor scale and little-endian signed 16-bit values."""
+    matrices = {}
+    reconstructed = {}
+    for key in ("d", "db", "o", "ob"):
+        scale = float(max(1e-12, abs(p[key]).max()) / 32767)
+        values = np.rint(p[key] / scale).astype("<i2")
+        matrices[key] = dict(shape=list(values.shape), scale=scale,
+                             data=base64.b64encode(values.tobytes()).decode())
+        reconstructed[key] = values.astype("float32") * scale
+    raw = json.dumps(matrices, separators=(",", ":"))
+    (OUT / "weights.js").write_text("// Generated by scripts/train_model.py\nexport const weights = " + raw + ";\n")
+    return reconstructed
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    data_rng, rng, eval_rng = [np.random.default_rng(s) for s in (SEED, SEED+1, SEED+2)]
+    data = make_dataset(N_TRAIN + N_TEST, data_rng)
+    train, test = data[:N_TRAIN], data[N_TRAIN:]
+    p = initialise(rng)
+    moments = {k: np.zeros_like(v) for k, v in p.items()}
+    squares = {k: np.zeros_like(v) for k, v in p.items()}
+    log = []
+    step = 0
+    initial = evaluate(p, test, eval_rng)
+    for epoch in range(1, EPOCHS + 1):
+        beta = min(0.55, 0.12 + epoch * 0.02)
+        lr = 0.0023 if epoch <= 54 else 0.0011
+        order = rng.permutation(len(train))
+        for start in range(0, len(train), BATCH):
+            step += 1
+            grad = gradients(p, train[order[start:start+BATCH]], rng, beta)
+            for key, g in grad.items():
+                moments[key] = 0.9*moments[key] + 0.1*g
+                squares[key] = 0.999*squares[key] + 0.001*g*g
+                p[key] -= lr * (moments[key] / (1 - 0.9**step)) / (
+                    np.sqrt(squares[key] / (1 - 0.999**step)) + 1e-8)
+        if epoch in (1, 5, 10, 20, 40, 60, EPOCHS):
+            row = {"epoch": epoch, **evaluate(p, test, eval_rng)}
+            log.append(row)
+            print(row, flush=True)
+    decoder = export_weights(p)
+    z = eval_rng.standard_normal((256, LATENT)).astype("float32")
+    _, before = decode(p, z)
+    _, after = decode(decoder, z)
+    probs = sigmoid(after)
+    masks = probs >= 0.5
+    train_masks = set(map(bytes, np.packbits(train > 0.5, axis=1)))
+    gen_masks = set(map(bytes, np.packbits(masks, axis=1)))
+    prior_stats = dict(
+        sampled=256, unique_at_half=len(gen_masks),
+        unique_absent_from_train=len(gen_masks - train_masks),
+        mean_fill_at_half=round(float(masks.mean()), 5),
+        adjacent_sample_mean_hamming=round(float((masks[:-1] != masks[1:]).mean()), 5),
+        max_quantization_probability_error=round(float(abs(sigmoid(before) - probs).max()), 7))
+    train_mean = np.clip(train.mean(axis=0), 1e-6, 1 - 1e-6)
+    baseline = float(-(test*np.log(train_mean)+(1 - test)*np.log(1 - train_mean)).mean())
+    report = dict(seed=SEED, numpy=np.__version__, epochs=EPOCHS,
+                  train_size=N_TRAIN, validation_size=N_TEST, batch=BATCH,
+                  initial=initial, training_curve=log, validation_mean_cell_baseline_bce=round(baseline, 5),
+                  prior_samples=prior_stats,
+                  weights_source_sha256=hashlib.sha256((OUT/"weights.js").read_bytes()).hexdigest())
+    (OUT / "training.json").write_text(json.dumps(report, indent=2)+"\n")
+    print(prior_stats, flush=True)
+
+
+if __name__ == "__main__":
+    main()
