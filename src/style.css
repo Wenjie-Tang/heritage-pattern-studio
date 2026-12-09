@@ -6,3 +6,5 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .control .panelBody>button.primary{width:100%}@media(max-width:760px){.control .field:has(#engine),.control .panelBody>button.primary{grid-column:1/-1}}
+
+.diagram{margin:22px 0}.diagram img{width:100%;border:1px solid var(--line)}.diagram figcaption{font-size:13px;color:var(--muted);margin-top:4px}

@@ -2,6 +2,24 @@ name: Build and deploy studio
 on:
   push:
     branches: [main]
+    paths:
+      - 'src/**'
+      - 'server/**'
+      - 'tests/**'
+      - 'scripts/build.js'
+      - 'index.html'
+      - 'icon.svg'
+      - 'package*.json'
+      - 'tsconfig.json'
+      - 'LICENSE'
+      - 'NOTICE.md'
+      - 'MODEL_INFO.md'
+      - 'CONTRIBUTIONS.md'
+      - 'DATA_SOURCES.md'
+      - 'docs/UPSTREAM.md'
+      - 'docs/AI_EXPERIMENT.md'
+      - 'docs/presentation-assets/10-system-architecture.svg'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,9 +49,27 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  public-test:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Exercise the public site in Chrome
+        env:
+          STUDIO_URL: ${{ needs.deploy.outputs.url }}
+        run: npm run e2e
+      - name: Record public download evidence
+        run: cat .artifacts/qa/results.json >> "$GITHUB_STEP_SUMMARY"

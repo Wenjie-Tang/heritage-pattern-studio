@@ -14,7 +14,7 @@ const routes={home:'首页',library:'纹样图鉴',studio:'设计工作台',lab:
 const route=()=>location.hash.slice(1).split('?')[0]||'home';
 function header(){const r=route();return `<div class="mast"><a class="brand" href="#home"><img src="./icon.svg" alt=""><strong>纹生</strong><i></i><span>WENSHENG<small>PATTERN STUDIO</small></span></a><button class="mobileMenu tool" aria-label="打开导航菜单" aria-expanded="false" data-act="menu">${icon('menu')}</button><nav aria-label="主导航">${Object.entries(routes).map(([k,v])=>`<a href="#${k}" ${r===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav><a class="mastBtn" href="#studio">${icon('loom')} 工作台</a></div>`;}
 function render(scroll=false){$('#header').innerHTML=header();
- const r=route();$('#main').innerHTML=({home:()=>home(s.hero),library:()=>library(s.favs,s.group,s.query),studio:()=>studio(s),lab:()=>lab(s),gallery:()=>gallery(s),research})[r]?.()||'<section class="wrap empty"><h1>页面未找到</h1><a class="btn" href="#home">返回首页</a></section>';
+ const r=route();const pages={home:()=>home(s.hero),library:()=>library(s.favs,s.group,s.query),studio:()=>studio(s),lab:()=>lab(s),gallery:()=>gallery(s),research};$('#main').innerHTML=Object.hasOwn(pages,r)?pages[r]():'<section class="wrap empty"><h1>页面未找到</h1><a class="btn" href="#home">返回首页</a></section>';
  $('#footer').innerHTML='<div><b>纹生 <small>WENSHENG</small></b><span>非商业课程研究 · 广西壮锦形式研究</span><a href="#research">关于项目与资料来源</a></div>';
  document.title=(routes[r]||'未找到')+' · 纹生 WENSHENG';if(scroll)window.scrollTo(0,0);
 }
@@ -70,7 +70,7 @@ async function act(action){const [a,k]=action.split(':');const d=s.d,p=d.p;
  case 'confirmDelete':s.works=s.works.filter(v=>v.id!==k);persist('works',s.works);closeDialog();render();break;
  case 'import':$('#importFile').click();break;
  }}
-document.addEventListener('click',e=>{const el=/** @type {HTMLElement} */(e.target).closest('[data-act]');if(el)act(el.getAttribute('data-act')).catch(err=>toast(err.message));});
+document.addEventListener('click',e=>{if(/** @type {HTMLElement} */(e.target).closest?.('.skip')){e.preventDefault();$('#main').focus();return;}const el=/** @type {HTMLElement} */(e.target).closest('[data-act]');if(el)act(el.getAttribute('data-act')).catch(err=>toast(err.message));});
 let dragging=null;
 document.addEventListener('input',e=>{const el=/** @type {HTMLInputElement} */(e.target);
  if(el.id==='catalogSearch'){s.query=el.value;$('#libraryGrid').innerHTML=libResults(s.favs,s.group,s.query);return;}

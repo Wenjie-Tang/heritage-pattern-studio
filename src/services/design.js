@@ -23,4 +23,4 @@ export function downloadText(text,name,type='text/plain;charset=utf-8'){download
 export async function png(src,name,px){const img=new Image();img.src=src;await img.decode();const c=document.createElement('canvas');c.width=c.height=px;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,px,px);const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('设备未能生成 PNG');download(blob,name+'.png');}
 export function readLocal(key,fallback){try{const raw=localStorage.getItem('ws-v1-'+key);return raw===null?fallback:JSON.parse(raw);}catch{return fallback;}}
 export function writeLocal(key,value){localStorage.setItem('ws-v1-'+key,JSON.stringify(value));}
-export function loadDesigns(key){const a=readLocal(key,[]);return (Array.isArray(a)?a:[]).slice(0,100).flatMap(v=>{try{return [{...design(v),id:String(v.id||''),time:String(v.time||''),favorite:v.favorite===true}];}catch{return [];}});}
+export function loadDesigns(key){const a=readLocal(key,[]);return (Array.isArray(a)?a:[]).flatMap(v=>{try{return [{...design(v),id:String(v.id||''),time:String(v.time||''),favorite:v.favorite===true}];}catch{return [];}});}

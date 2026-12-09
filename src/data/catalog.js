@@ -37,7 +37,7 @@ export function normalize(raw={}) {
  return p;
 }
 export function recipe(i){const [name,motif,palette,layout,seed]=recipes[i];return {name,p:normalize({motif,palette,layout,seed,repeat:2,complexity:3+i%3})};}
-export function basis(p){const m=motifs[p.motif];return {生成方式:'浏览器参数化生成',母题:m.name,工艺:'壮族织锦技艺（形式研究）',来源:sources[m.source],参照与边界:m.note,保留形式:m.desc,构成:layoutNotes[p.layout],现代调整:'以可调矢量网格重新组织比例、间距与配色；织物表面使用数字线纹模拟。',应用:m.use,色板:p.colors.slice(0,p.count),种子:p.seed,参数:p};}
+export function basis(p){const m=motifs[p.motif];return {生成方式:'浏览器参数化生成',母题:m.name,工艺:'壮族织锦技艺（形式研究）',来源:sources[m.source],参照与边界:m.note,保留形式:m.desc,辅助单元:['all','mirror','border'].includes(p.layout)?'嵌套小菱作为副纹；格网底线与织纹为原创设计衍生元素。':'格网底线与织纹为原创设计衍生元素。',构成:layoutNotes[p.layout],现代调整:'以可调矢量网格重新组织比例、间距与配色；织物表面使用数字线纹模拟。',应用:m.use,色板:p.colors.slice(0,p.count),种子:p.seed,参数:p};}
 export function parseBrief(text){
  const patch={},matched=[];
  function match(word,key,value){if(text.includes(word)){patch[key]=value;matched.push(word);}}
