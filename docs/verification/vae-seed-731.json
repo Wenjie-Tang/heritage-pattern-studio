@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "name": "织格采样 731",
+  "engine": "vae",
+  "p": {
+    "motif": "flower",
+    "layout": "all",
+    "palette": "indigo",
+    "colors": [
+      "#243b52",
+      "#cc5546",
+      "#e9d9ab",
+      "#719799",
+      "#c29b5e"
+    ],
+    "seed": 731,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 3,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 4,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1.5,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  },
+  "provenance": {
+    "生成方式": "织格 VAE · 24",
+    "模型": "wensheng-grid-vae-v1",
+    "训练资料": "项目自制的二值几何格网",
+    "种子": 731,
+    "形态": "八维高斯潜变量，经学习得到的解码器推理并镜像为 24 × 24 格网。",
+    "配色": "浏览器按概率阈值分色，重复次数控制平铺。",
+    "限制": "仅可追溯训练方法与种子。具体像素没有经核实的传统母题归属。",
+    "色板": [
+      "#243b52",
+      "#cc5546",
+      "#e9d9ab",
+      "#719799",
+      "#c29b5e"
+    ],
+    "参数": {
+      "seed": 731,
+      "repeat": 3,
+      "colors": [
+        "#243b52",
+        "#cc5546",
+        "#e9d9ab",
+        "#719799",
+        "#c29b5e"
+      ]
+    }
+  }
+}

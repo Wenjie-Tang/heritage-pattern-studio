@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'src/**'
+      - '!src/ai/samples/**'
       - 'server/**'
       - 'tests/**'
       - 'scripts/build.js'

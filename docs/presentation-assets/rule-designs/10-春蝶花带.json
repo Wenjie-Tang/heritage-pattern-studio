@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "春蝶花带",
+  "engine": "rule",
+  "p": {
+    "motif": "butterfly",
+    "layout": "strip",
+    "palette": "soft",
+    "colors": [
+      "#e5ded3",
+      "#987e85",
+      "#6e8992",
+      "#b8a77d",
+      "#565f65"
+    ],
+    "seed": 6021,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 2,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 3,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  }
+}

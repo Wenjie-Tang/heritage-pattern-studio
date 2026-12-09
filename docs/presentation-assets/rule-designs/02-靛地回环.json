@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "靛地回环",
+  "engine": "rule",
+  "p": {
+    "motif": "meander",
+    "layout": "strip",
+    "palette": "indigo",
+    "colors": [
+      "#243b52",
+      "#cc5546",
+      "#e9d9ab",
+      "#719799",
+      "#c29b5e"
+    ],
+    "seed": 7215,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 2,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 4,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "青羽边章",
+  "engine": "rule",
+  "p": {
+    "motif": "bird",
+    "layout": "border",
+    "palette": "traditional",
+    "colors": [
+      "#182f39",
+      "#cc4740",
+      "#e1b558",
+      "#f1dfb2",
+      "#468e82"
+    ],
+    "seed": 8612,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 2,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 4,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  }
+}

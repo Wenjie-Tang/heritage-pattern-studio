@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "榴红叠菱",
+  "engine": "rule",
+  "p": {
+    "motif": "diamond",
+    "layout": "all",
+    "palette": "vermilion",
+    "colors": [
+      "#941f28",
+      "#e89c54",
+      "#eddbac",
+      "#302e42",
+      "#638a80"
+    ],
+    "seed": 2681,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 2,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 3,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  }
+}

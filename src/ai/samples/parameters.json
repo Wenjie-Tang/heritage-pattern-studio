@@ -1,0 +1,43 @@
+{
+  "model": "wensheng-grid-vae-v1",
+  "source": "Original synthetic lattice corpus; local decoder; no input image",
+  "output": "24x24 foreground probability, mirrored along both axes",
+  "display_size": 480,
+  "thresholds": [
+    0.35,
+    0.56,
+    0.75
+  ],
+  "colors": [
+    "#172F3F",
+    "#AB653C",
+    "#E0B96F",
+    "#EEE5CE"
+  ],
+  "samples": [
+    {
+      "seed": 101,
+      "file": "vae-101.png"
+    },
+    {
+      "seed": 233,
+      "file": "vae-233.png"
+    },
+    {
+      "seed": 377,
+      "file": "vae-377.png"
+    },
+    {
+      "seed": 522,
+      "file": "vae-522.png"
+    },
+    {
+      "seed": 731,
+      "file": "vae-731.png"
+    },
+    {
+      "seed": 848,
+      "file": "vae-848.png"
+    }
+  ]
+}

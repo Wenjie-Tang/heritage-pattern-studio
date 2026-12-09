@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "夜织十字",
+  "engine": "rule",
+  "p": {
+    "motif": "cross",
+    "layout": "mirror",
+    "palette": "black",
+    "colors": [
+      "#262627",
+      "#c75252",
+      "#dfbd71",
+      "#83a59d",
+      "#efdbb4"
+    ],
+    "seed": 4520,
+    "density": 3,
+    "size": 86,
+    "symmetry": 4,
+    "repeat": 2,
+    "stroke": 2,
+    "angle": 0,
+    "complexity": 3,
+    "count": 5,
+    "spacing": 6,
+    "texture": 32,
+    "mirror": false,
+    "crop": 100
+  },
+  "product": {
+    "type": "tote",
+    "scale": 1,
+    "x": 0,
+    "y": 0,
+    "angle": 0,
+    "repeat": 3,
+    "base": "#e5d9bf"
+  }
+}

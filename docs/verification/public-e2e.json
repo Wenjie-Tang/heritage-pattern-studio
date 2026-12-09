@@ -1,0 +1,59 @@
+{
+  "tested": "2026-12-09T09:22:14.396Z",
+  "base": "https://wenjie-tang.github.io/heritage-pattern-studio/",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "首页访问与渲染",
+    "全部导航与工作台深链接刷新",
+    "图鉴搜索、分类、详情和收藏",
+    "锁定种子重复生成结果一致",
+    "构图变更与四方连续 3×3 平铺",
+    "即时自定义配色及撤销重做",
+    "2048 PNG、原生矢量 SVG、参数 JSON、设计说明卡",
+    "当前纹样套印帆布包、调整缩放并下载 1024 PNG",
+    "作品本地持久化、收藏和重新编辑",
+    "关键词映射、未知词反馈、变体、历史回载、大图预览",
+    "真实 VAE 浏览器推理，两种种子得到不同位图并下载",
+    "回导设计 JSON",
+    "390px 移动端导航、工作台宽度及产品切换",
+    "无页面脚本异常、控制台错误和同源 HTTP 错误"
+  ],
+  "files": [
+    {
+      "file": "pattern-2048.png",
+      "bytes": 1527549,
+      "sha256": "970ef956c82b7049823502f368b2984ad19982f5240cb4aeba2a34fa07583c18"
+    },
+    {
+      "file": "pattern.svg",
+      "bytes": 9084,
+      "sha256": "cf2b635cf6e4ef9f724a59623ccf008caeae209873d44df4d4dc81ff36a06cb9"
+    },
+    {
+      "file": "pattern.json",
+      "bytes": 1989,
+      "sha256": "cb33c7b3585c7d190ffaf5898ee384414aa08dda35cbe099085e40bb61329094"
+    },
+    {
+      "file": "card.html",
+      "bytes": 14311,
+      "sha256": "31d49dfd55c1ca6a8700ab79a171c4a9aa9dd9d4c92b740d428d22cf8ddebc76"
+    },
+    {
+      "file": "tote.png",
+      "bytes": 686513,
+      "sha256": "20b5223f095fb5e2806cf943774a6bcc6e6cabf790bebedea9cee5ee220ef9d1"
+    },
+    {
+      "file": "vae-seed-731.png",
+      "bytes": 33641,
+      "sha256": "0e6c252cd237a6056cc2c7f4fef322351f0fb1751d96a40e0216a18069aea299"
+    },
+    {
+      "file": "vae-seed-731.json",
+      "bytes": 1378,
+      "sha256": "0b5048c40650464997e4be9512be7ce3498fe599551db772228ddaef527cd8d8"
+    }
+  ],
+  "issues": []
+}

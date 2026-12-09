@@ -29,3 +29,16 @@ GitHub Actions 工作流在 runner 上引用下列官方 Actions，未把其源�
 | [actions/deploy-pages](https://github.com/actions/deploy-pages/tree/d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e) | v4 | 以 Pages 权限部署，MIT。 |
 
 第三方模型与数据集未用于本项目的神经模型训练。原创格网 VAE 的训练脚本、运行权重、日志和来自实际推理的样本随仓库提供。[模型说明](MODEL_INFO.md)
+
+开发源文件排版使用了 Prettier 3.6.2（MIT），未打包至运行网站。[发行记录](https://github.com/prettier/prettier/releases/tag/3.6.2)
+
+### 已执行工作流的解析版本
+
+构建与部署日志记录了下列实际执行的提交，包括上传 Pages 所使用的内部 artifact Action。[运行 48271268428](https://github.com/Wenjie-Tang/heritage-pattern-studio/actions/runs/48271268428)
+
+- [actions/checkout · 11d5960a](https://github.com/actions/checkout/commit/11d5960a326750d5838078e36cf38b85af677262)
+- [actions/setup-node · 49933ea5](https://github.com/actions/setup-node/commit/49933ea5288caeca8642d1e84afbd3f7d6820020)
+- [actions/configure-pages · 983d7736](https://github.com/actions/configure-pages/commit/983d7736d9b0ae728b81ab479565c72886d7745b)
+- [actions/upload-pages-artifact · 7b1f4a76](https://github.com/actions/upload-pages-artifact/commit/7b1f4a764d45c48632c6b24a0339c27f5614fb0b)
+- [actions/upload-artifact · ea165f8d](https://github.com/actions/upload-artifact/commit/ea165f8d65b6e75b540449e92b4886f43607fa02)
+- [actions/deploy-pages · d6db9016](https://github.com/actions/deploy-pages/commit/d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e)
